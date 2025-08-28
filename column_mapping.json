@@ -1,0 +1,10 @@
+{
+  "shipment_number": "order nr",
+  "product_name": "title",
+  "container_id": "stock pick tote",
+  "pick_location": "stock pick location",
+  "pick_user": "idp stock pick user",
+  "picked_ts": "picked timestamp",
+  "title": "title"
+}
+

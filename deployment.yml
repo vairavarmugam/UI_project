@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tote-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tote-ui
+  template:
+    metadata:
+      labels:
+        app: tote-ui
+    spec:
+      containers:
+      - name: tote-ui
+        image: tote-ui:latest
+        imagePullPolicy: Never   # because you’ll build it locally with Minikube
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: tote-config
+        - secretRef:
+            name: mysql-secret
+
